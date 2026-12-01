@@ -502,12 +502,9 @@ pub async fn run_resolve_conflict(
 /// Cloudflare Turnstile tokens are at most 2048 characters of letters, digits, `.`, `_` and `-`.
 fn antibot_tokens(tokens: [Option<String>; 2]) -> Result<Vec<String>, ErrorCategory> {
     let tokens: Vec<String> = tokens.into_iter().flatten().collect();
-    let ok = |t: &String| {
-        !t.is_empty()
-            && t.len() <= 2048
-            && t.bytes()
-                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
-    };
+    // Cloudflare does not document a fixed alphabet for the token, only its length, so accept any
+    // non-empty string up to the documented 2048-character ceiling. The backend re-validates length.
+    let ok = |t: &String| !t.is_empty() && t.len() <= 2048;
     if tokens.iter().all(ok) {
         Ok(tokens)
     } else {
