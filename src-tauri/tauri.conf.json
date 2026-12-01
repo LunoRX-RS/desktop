@@ -22,7 +22,8 @@
           "x": 18,
           "y": 16
         },
-        "hiddenTitle": true
+        "hiddenTitle": true,
+        "devtools": true
       }
     ],
     "security": {
