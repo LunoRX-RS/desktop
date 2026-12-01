@@ -5,7 +5,11 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 // Cloudflare Turnstile runs in an iframe served by the LunoRX backend, never in this window: Cloudflare's script
 // must not share an origin with the app's native commands. The frame posts a one-use token back.
 // Unset at build time: no antibot, and the sign-in form works as before (the server then must not require one).
-const FRAME_URL = process.env.NEXT_PUBLIC_ANTIBOT_URL?.trim() || "";
+const FRAME_URL =
+  process.env.NEXT_PUBLIC_ANTIBOT_URL?.trim() ||
+  (process.env.NODE_ENV === "development"
+    ? "http://localhost:8080/antibot"
+    : "https://api.lunorx.xyz/antibot");
 const SOURCE = "antibot-frame";
 const SOLVE_TIMEOUT_MS = 120_000;
 const READY_TIMEOUT_MS = 15_000;
