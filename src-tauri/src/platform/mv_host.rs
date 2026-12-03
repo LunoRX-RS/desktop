@@ -22,7 +22,7 @@ pub fn is_video_id(id: &str) -> bool {
 pub fn page(id: &str) -> Option<String> {
     is_video_id(id).then(|| {
         format!(
-            "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><style>html,body{{margin:0;height:100%;background:#000;overflow:hidden}}iframe{{position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none}}</style></head><body><iframe title=\"\" tabindex=\"-1\" src=\"https://www.youtube.com/embed/{id}?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist={id}&amp;controls=0&amp;playsinline=1&amp;modestbranding=1&amp;rel=0\" allow=\"autoplay; encrypted-media\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></body></html>"
+            "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"strict-origin-when-cross-origin\"><style>html,body{{margin:0;height:100%;background:#000;overflow:hidden}}iframe{{position:fixed;inset:0;width:100%;height:100%;border:0;pointer-events:none}}</style></head><body><iframe title=\"\" tabindex=\"-1\" src=\"https://www.youtube.com/embed/{id}?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist={id}&amp;controls=0&amp;playsinline=1&amp;modestbranding=1&amp;rel=0&amp;cc_load_policy=0\" allow=\"autoplay; encrypted-media\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe></body></html>"
         )
     })
 }
